@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPredict Pro - Analisis Saham Real-time</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">📈 StockPredict Pro</h1>
+            <p class="tagline">Analisis Teknikal & Prediksi Saham Real-time</p>
+        </div>
+    </header>
+
+    <!-- Main Controls -->
+    <section class="controls">
+        <div class="container">
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="stockSymbol">Kode Saham:</label>
+                    <input type="text" id="stockSymbol" placeholder="Contoh: AAPL, TSLA, BBCA.JK" value="AAPL">
+                </div>
+                
+                <div class="input-group">
+                    <label for="period">Periode:</label>
+                    <select id="period">
+                        <option value="1mo">1 Bulan</option>
+                        <option value="3mo">3 Bulan</option>
+                        <option value="6mo" selected>6 Bulan</option>
+                        <option value="1y">1 Tahun</option>
+                        <option value="2y">2 Tahun</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="interval">Interval:</label>
+                    <select id="interval">
+                        <option value="1d">1 Hari</option>
+                        <option value="1wk">1 Minggu</option>
+                        <option value="1mo">1 Bulan</option>
+                    </select>
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn">
+                    <span class="btn-text">Analisis Sekarang</span>
+                    <span class="loading-spinner" style="display: none;">🔄 Memproses...</span>
+                </button>
+            </div>
+
+            <!-- Indicator Selection -->
+            <div class="indicators-selection">
+                <h3>Indikator Teknikal:</h3>
+                <div class="indicators-grid">
+                    <label class="indicator-checkbox">
+                        <input type="checkbox" id="maIndicator" checked>
+                        <span class="checkmark"></span>
+                        Moving Average (MA)
+                    </label>
+                    <label class="indicator-checkbox">
+                        <input type="checkbox" id="rsiIndicator" checked>
+                        <span class="checkmark"></span>
+                        RSI
+                    </label>
+                    <label class="indicator-checkbox">
+                        <input type="checkbox" id="macdIndicator" checked>
+                        <span class="checkmark"></span>
+                        MACD
+                    </label>
+                    <label class="indicator-checkbox">
+                        <input type="checkbox" id="bollingerIndicator">
+                        <span class="checkmark"></span>
+                        Bollinger Bands
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results" id="resultsSection" style="display: none;">
+        <div class="container">
+            <!-- Signal Cards -->
+            <div class="signals-grid">
+                <div class="signal-card" id="buySignalCard">
+                    <div class="signal-icon">🎯</div>
+                    <h3>Sinyal Trading</h3>
+                    <div class="signal-value" id="signalValue">-</div>
+                    <div class="signal-description" id="signalDescription">Menunggu analisis...</div>
+                </div>
+
+                <div class="signal-card" id="probabilityCard">
+                    <div class="signal-icon">📊</div>
+                    <h3>Probabilitas</h3>
+                    <div class="probability-value" id="probabilityValue">-</div>
+                    <div class="probability-bar">
+                        <div class="probability-fill" id="probabilityFill"></div>
+                    </div>
+                </div>
+
+                <div class="signal-card" id="riskCard">
+                    <div class="signal-icon">⚡</div>
+                    <h3>Level Risiko</h3>
+                    <div class="risk-value" id="riskValue">-</div>
+                    <div class="risk-description" id="riskDescription">Menunggu analisis...</div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3>Grafik Harga & Indikator</h3>
+                    <canvas id="priceChart"></canvas>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <h3>Analisis Teknikal</h3>
+                    <canvas id="technicalChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Technical Analysis Details -->
+            <div class="analysis-details">
+                <h3>Detail Analisis Teknikal</h3>
+                <div class="analysis-grid" id="analysisGrid">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="recommendation-card" id="recommendationCard">
+                <h3>📋 Rekomendasi Trading</h3>
+                <div class="recommendation-content" id="recommendationContent">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Sedang menganalisis data saham...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/yfinance-api.js"></script>
+    <script src="js/indicators.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
